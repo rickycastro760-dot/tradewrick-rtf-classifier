@@ -381,8 +381,9 @@ const TREE = {
       label: 'Inside PDH–PDL (inside prior range)',
       next: {
         id: 'inside',
-        q: 'In the first 5 minutes, what is price doing?',
+        q: 'In the first 5–10 minutes, what is price doing?',
         options: [
+          { label: 'Probed ONH / ONL / PDH / PDL with a long wick + volume spike, then reversed sharply through the open', result: 'otd' },
           { label: 'Tight action near the open, light volume, no big move either way', result: 'oair' },
           { label: 'Price crossing back through the open multiple times', result: 'oa' },
           { label: 'Strong directional move with no return to open', result: 'od' }
@@ -414,7 +415,7 @@ const TREE = {
       }
     },
     {
-      label: 'Tagged PDH or PDL at open (right at the boundary)',
+      label: 'Tagged a key level at open (PDH, PDL, ONH, or ONL)',
       next: {
         id: 'probe',
         q: 'Did price probe the level with a long wick and sharp rejection?',
