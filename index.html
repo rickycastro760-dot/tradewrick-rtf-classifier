@@ -8,124 +8,125 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --bg:#07090d;--surface:#0f1318;--surface2:#141b26;--surface3:#1a2230;--surface4:#1f2a3a;
-  --border:#1d2b3e;--border-light:#253548;
-  --text:#dde4ef;--text-dim:#8899b0;--text-muted:#445566;
-  --accent:#f5a623;--accent2:#00c8ff;--accent3:#00ff9d;--accent4:#bf5fff;
-  --bull:#22d48a;--bear:#ef4444;
+  --bg:#070C12;--panel:#0B1219;--panel2:#0E1722;--panel3:#12202E;
+  --border:#1E293B;--border-light:#2B3B52;
+  --text:#E2E8F0;--text-dim:#94A3B8;--text-muted:#64748B;
+  --cyan:#22D3EE;--good:#34D399;--bad:#FB7185;--warn:#FBBF24;--violet:#A855F7;
 }
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:13px;line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
 
 /* NAV */
-.nav{position:sticky;top:0;z-index:100;background:rgba(7,9,13,0.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 24px;display:flex;align-items:center;gap:0;height:46px}
-.nav::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3),var(--accent4))}
+.nav{position:sticky;top:0;z-index:100;background:rgba(7,12,18,0.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 24px;display:flex;align-items:center;gap:0;height:46px}
+.nav::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--cyan)}
 .nav-logo{display:flex;align-items:center;gap:10px;padding-right:18px;border-right:1px solid var(--border);margin-right:16px;text-decoration:none}
-.nav-logo img{width:26px;height:26px;border-radius:50%;filter:invert(0)}
+.nav-logo img{width:26px;height:26px;border-radius:50%}
 .nav-brand{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:var(--text);letter-spacing:0.05em}
-.nav-brand span{color:var(--accent3)}
+.nav-brand span{color:var(--cyan)}
 .nav-right{margin-left:auto;display:flex;align-items:center;gap:8px}
 .nav-tag{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-muted);padding:4px 8px;border:1px solid var(--border);border-radius:4px}
 
 /* HERO */
-.hero{background:linear-gradient(180deg,#0a0e18 0%,var(--bg) 100%);border-bottom:1px solid var(--border);padding:36px 24px 32px}
+.hero{background:var(--bg);border-bottom:1px solid var(--border);padding:24px 24px 20px}
 .hero-inner{max-width:680px;margin:0 auto}
-.hero-eyebrow{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px}
-.hero-title{font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700;color:var(--text);line-height:1.2;margin-bottom:8px}
-.hero-title span{background:linear-gradient(135deg,var(--accent3),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.hero-sub{font-size:12px;color:var(--text-dim);line-height:1.7}
+.hero-eyebrow{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--cyan);margin-bottom:10px}
+.hero-eyebrow .glyph{margin-right:6px}
+.hero-title{font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700;color:#fff;line-height:1.2;margin-bottom:8px;letter-spacing:0.02em}
+.hero-title span{color:var(--cyan)}
+.hero-sub{font-size:12px;color:var(--text-dim);line-height:1.7;max-width:560px}
+.hero-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hlink{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;text-decoration:none;padding:6px 12px;border-radius:5px;border:1px solid var(--border);color:var(--text-dim);letter-spacing:0.06em;text-transform:uppercase;transition:all 0.15s;background:var(--panel)}
+.hlink:hover{border-color:var(--cyan);color:var(--cyan)}
 
 /* MAIN */
-.main{flex:1;max-width:680px;margin:0 auto;width:100%;padding:28px 24px 60px}
+.main{flex:1;max-width:680px;margin:0 auto;width:100%;padding:26px 24px 60px}
 
 /* TABS */
-.tabs{display:flex;gap:2px;background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:3px;margin-bottom:20px}
-.tab-btn{flex:1;padding:7px 10px;border:none;background:transparent;border-radius:5px;font-size:10px;font-weight:600;font-family:'JetBrains Mono',monospace;color:var(--text-muted);cursor:pointer;transition:all 0.15s;letter-spacing:0.04em;text-transform:uppercase}
-.tab-btn.active{background:var(--surface3);color:var(--text);border:1px solid var(--border-light)}
-
+.tabs{display:flex;gap:2px;background:var(--panel);border:1px solid var(--border);border-radius:7px;padding:3px;margin-bottom:20px}
+.tab-btn{flex:1;padding:8px 10px;border:none;background:transparent;border-radius:5px;font-size:10px;font-weight:600;font-family:'JetBrains Mono',monospace;color:var(--text-muted);cursor:pointer;transition:all 0.15s;letter-spacing:0.08em;text-transform:uppercase}
+.tab-btn.active{background:var(--panel3);color:var(--cyan);border:1px solid var(--border-light)}
 .tab-panel{display:none}
 .tab-panel.active{display:block}
 
-/* CHECKLIST */
-.sec-label{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px;margin-top:20px;display:flex;align-items:center;gap:8px}
-.sec-label::after{content:'';flex:1;height:1px;background:var(--border)}
-.sec-label:first-child{margin-top:0}
+/* FRAME: HUD corner brackets */
+.frame{position:relative;background:var(--panel);border:1px solid var(--border);border-radius:8px}
+.frame .ck{position:absolute;width:12px;height:12px;pointer-events:none}
+.frame .ck.tl{top:-1px;left:-1px;border-top:2px solid var(--cyan);border-left:2px solid var(--cyan);border-top-left-radius:8px}
+.frame .ck.tr{top:-1px;right:-1px;border-top:2px solid var(--cyan);border-right:2px solid var(--cyan);border-top-right-radius:8px}
+.frame .ck.bl{bottom:-1px;left:-1px;border-bottom:2px solid var(--cyan);border-left:2px solid var(--cyan);border-bottom-left-radius:8px}
+.frame .ck.br{bottom:-1px;right:-1px;border-bottom:2px solid var(--cyan);border-right:2px solid var(--cyan);border-bottom-right-radius:8px}
 
-.progress-wrap{background:var(--surface3);border-radius:99px;height:3px;margin-bottom:16px;overflow:hidden;border:1px solid var(--border)}
-.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent3),var(--accent2));border-radius:99px;transition:width 0.3s ease;width:0%}
-
-.checklist-item{display:flex;align-items:flex-start;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:11px 13px;margin-bottom:5px;cursor:pointer;transition:border-color 0.15s,background 0.15s;user-select:none}
-.checklist-item:hover{border-color:var(--border-light);background:var(--surface2)}
-.checklist-item.checked{border-color:rgba(34,212,138,0.35);background:rgba(34,212,138,0.04)}
-.check-box{width:16px;height:16px;border:1.5px solid var(--border-light);border-radius:4px;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:all 0.15s}
-.checklist-item.checked .check-box{background:var(--bull);border-color:var(--bull)}
-.check-box svg{display:none}
-.checklist-item.checked .check-box svg{display:block}
-.check-text{font-size:12px;line-height:1.4;color:var(--text-dim);font-family:'Inter',sans-serif}
-.checklist-item.checked .check-text{color:var(--bull)}
-.check-sub{font-size:10px;color:var(--text-muted);margin-top:2px;font-family:'JetBrains Mono',monospace}
-.checklist-item.checked .check-sub{color:rgba(34,212,138,0.5)}
-
-.reset-btn{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-muted);background:none;border:none;cursor:pointer;padding:8px 0;display:block;margin-top:6px;letter-spacing:0.05em}
-.reset-btn:hover{color:var(--text-dim)}
+/* QUICK PICK */
+.quick-label{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:0.16em;color:var(--text-muted);margin:0 0 7px}
+.quick-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.qp-btn{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;padding:7px 12px;border:1px solid var(--border);border-radius:6px;background:var(--panel);color:var(--text-dim);cursor:pointer;transition:all 0.15s}
+.qp-btn:hover{border-color:var(--cyan);color:var(--cyan)}
 
 /* CLASSIFIER */
-.classifier-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:20px}
-.q-label{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:0.14em;color:var(--text-muted);margin-bottom:8px}
+.classifier-card{padding:20px}
+.back-btn{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;background:none;border:1px solid var(--border);border-radius:5px;color:var(--text-muted);cursor:pointer;padding:4px 10px;margin-bottom:10px;transition:all 0.15s}
+.back-btn:hover{color:var(--cyan);border-color:var(--cyan)}
+.stencil{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.18em;color:var(--text-muted);margin-bottom:8px}
+.stencil .glyph{color:var(--cyan);margin-right:6px}
 .q-text{font-size:14px;font-weight:600;color:var(--text);margin-bottom:14px;line-height:1.45;font-family:'Inter',sans-serif}
 .options{display:flex;flex-direction:column;gap:5px}
-.option-btn{display:flex;align-items:center;gap:10px;padding:10px 13px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);cursor:pointer;text-align:left;font-size:12px;color:var(--text-dim);transition:all 0.15s;font-family:'Inter',sans-serif}
-.option-btn:hover{border-color:var(--accent2);background:var(--surface3);color:var(--text)}
+.option-btn{display:flex;align-items:center;gap:10px;padding:10px 13px;border:1px solid var(--border);border-radius:6px;background:var(--panel2);cursor:pointer;text-align:left;font-size:12px;color:var(--text-dim);transition:all 0.15s;font-family:'Inter',sans-serif}
+.option-btn:hover{border-color:var(--cyan);background:var(--panel3);color:var(--text)}
 .option-dot{width:6px;height:6px;border-radius:50%;background:var(--border-light);flex-shrink:0;transition:background 0.15s}
-.option-btn:hover .option-dot{background:var(--accent2)}
+.option-btn:hover .option-dot{background:var(--cyan)}
 
 /* RESULT */
 .result-card{border-radius:8px;padding:20px;border:1px solid}
-.result-tag{display:inline-flex;align-items:center;gap:5px;font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;border-radius:4px;padding:3px 8px;margin-bottom:10px}
+.result-tag{display:inline-flex;align-items:center;gap:5px;font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;border-radius:4px;padding:3px 8px;margin-bottom:10px;border:1px solid}
 .result-name{font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;margin-bottom:4px;letter-spacing:-0.3px}
 .result-tagline{font-size:11px;margin-bottom:14px;color:var(--text-dim);font-family:'JetBrains Mono',monospace}
 .result-rule{font-size:12px;line-height:1.7;border-top:1px solid var(--border);padding-top:12px;color:var(--text-dim);font-family:'Inter',sans-serif}
-.result-rule strong{display:block;font-family:'JetBrains Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-muted);margin-bottom:5px;font-weight:600}
+.result-rule strong{display:block;font-family:'JetBrains Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:0.14em;color:var(--text-muted);margin-bottom:5px;font-weight:600}
 
-.od-r  {background:rgba(245,166,35,0.05); border-color:rgba(245,166,35,0.2); color:var(--text)}
-.otd-r {background:rgba(191,95,255,0.05); border-color:rgba(191,95,255,0.2); color:var(--text)}
-.oa-r  {background:rgba(0,200,255,0.05);  border-color:rgba(0,200,255,0.2);  color:var(--text)}
-.oair-r{background:rgba(34,212,138,0.05); border-color:rgba(34,212,138,0.2); color:var(--text)}
-.gap-r {background:rgba(239,68,68,0.05);  border-color:rgba(239,68,68,0.2);  color:var(--text)}
-.wait-r{background:var(--surface2);       border-color:var(--border);        color:var(--text)}
-
-.od-r  .result-tag{background:rgba(245,166,35,0.15);  color:var(--accent)}
-.otd-r .result-tag{background:rgba(191,95,255,0.15);  color:var(--accent4)}
-.oa-r  .result-tag{background:rgba(0,200,255,0.15);   color:var(--accent2)}
-.oair-r.result-tag,.oair-r .result-tag{background:rgba(34,212,138,0.15);  color:var(--bull)}
-.gap-r .result-tag{background:rgba(239,68,68,0.15);   color:var(--bear)}
-.wait-r .result-tag{background:var(--surface3);        color:var(--text-muted)}
+.od-r  {background:rgba(251,191,36,0.05); border-color:rgba(251,191,36,0.3)}
+.otd-r {background:rgba(168,85,247,0.05); border-color:rgba(168,85,247,0.3)}
+.oa-r  {background:rgba(34,211,238,0.05); border-color:rgba(34,211,238,0.3)}
+.oair-r{background:rgba(52,211,153,0.05); border-color:rgba(52,211,153,0.3)}
+.gap-r {background:rgba(251,113,133,0.05);border-color:rgba(251,113,133,0.3)}
+.wait-r{background:var(--panel2);         border-color:var(--border)}
+.od-r  .result-tag{color:var(--warn);  border-color:rgba(251,191,36,0.4);  background:rgba(251,191,36,0.08)}
+.otd-r .result-tag{color:var(--violet);border-color:rgba(168,85,247,0.4);  background:rgba(168,85,247,0.08)}
+.oa-r  .result-tag{color:var(--cyan);  border-color:rgba(34,211,238,0.4);  background:rgba(34,211,238,0.08)}
+.oair-r .result-tag{color:var(--good); border-color:rgba(52,211,153,0.4);  background:rgba(52,211,153,0.08)}
+.gap-r .result-tag{color:var(--bad);   border-color:rgba(251,113,133,0.4); background:rgba(251,113,133,0.08)}
+.wait-r .result-tag{color:var(--text-muted);border-color:var(--border);background:var(--panel3)}
+.od-r .result-name{color:var(--warn)} .otd-r .result-name{color:var(--violet)} .oa-r .result-name{color:var(--cyan)}
+.oair-r .result-name{color:var(--good)} .gap-r .result-name{color:var(--bad)} .wait-r .result-name{color:var(--text)}
 
 .breadcrumb{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:12px}
-.crumb{font-family:'JetBrains Mono',monospace;font-size:9px;background:var(--surface2);border:1px solid var(--border);border-radius:4px;padding:2px 7px;color:var(--text-muted);max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crumb{font-family:'JetBrains Mono',monospace;font-size:9px;background:var(--panel2);border:1px solid var(--border);border-radius:4px;padding:2px 7px;color:var(--text-muted);max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-.restart-btn{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:7px 12px;background:var(--surface2);border:1px solid var(--border);border-radius:5px;font-size:10px;font-weight:600;font-family:'JetBrains Mono',monospace;color:var(--text-muted);cursor:pointer;letter-spacing:0.05em;text-transform:uppercase;transition:all 0.15s}
-.restart-btn:hover{background:var(--surface3);color:var(--text);border-color:var(--border-light)}
+.restart-btn{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:7px 12px;background:var(--panel2);border:1px solid var(--border);border-radius:5px;font-size:10px;font-weight:600;font-family:'JetBrains Mono',monospace;color:var(--text-muted);cursor:pointer;letter-spacing:0.08em;text-transform:uppercase;transition:all 0.15s}
+.restart-btn:hover{background:var(--panel3);color:var(--cyan);border-color:var(--cyan)}
 
 /* REFERENCE */
 .ref-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 @media(max-width:480px){.ref-grid{grid-template-columns:1fr}}
-.ref-card{border-radius:7px;padding:14px;border:1px solid var(--border);background:var(--surface)}
-.ref-badge{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:6px}
+.ref-card{border-radius:7px;padding:14px;border:1px solid var(--border);background:var(--panel)}
+.ref-badge{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:6px}
 .ref-title{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;color:var(--text);margin-bottom:4px}
 .ref-tagline{font-size:10px;color:var(--text-muted);margin-bottom:8px;font-family:'JetBrains Mono',monospace}
 .ref-signals{font-size:11px;line-height:1.7;color:var(--text-dim);font-family:'JetBrains Mono',monospace;padding-left:14px}
+.ref-deeplink{margin-top:14px;padding:13px 15px;border:1px solid var(--border);border-radius:7px;background:var(--panel);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ref-deeplink .t{font-size:11px;color:var(--text-dim);font-family:'JetBrains Mono',monospace}
+.ref-deeplink a{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;text-decoration:none;padding:6px 12px;border-radius:5px;border:1px solid var(--border);color:var(--cyan);letter-spacing:0.06em;text-transform:uppercase;transition:all 0.15s}
+.ref-deeplink a:hover{border-color:var(--cyan)}
 
 /* FOOTER */
-.footer{border-top:1px solid var(--border);background:var(--surface);padding:20px 24px;text-align:center}
+.footer{border-top:1px solid var(--border);background:var(--panel);padding:20px 24px;text-align:center}
 .footer-inner{max-width:680px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .footer-brand{display:flex;align-items:center;gap:8px}
 .footer-brand img{width:22px;height:22px;border-radius:50%}
 .footer-brand-text{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;color:var(--text-muted);letter-spacing:0.05em}
-.footer-brand-text span{color:var(--accent3)}
-.footer-links{display:flex;align-items:center;gap:8px}
+.footer-brand-text span{color:var(--cyan)}
+.footer-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .footer-link{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;text-decoration:none;padding:5px 12px;border-radius:5px;border:1px solid var(--border);color:var(--text-muted);letter-spacing:0.06em;text-transform:uppercase;transition:all 0.15s}
-.footer-link:hover{border-color:var(--accent3);color:var(--accent3)}
+.footer-link:hover{border-color:var(--cyan);color:var(--cyan)}
 .footer-copy{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--text-muted);letter-spacing:0.06em;width:100%;text-align:center;margin-top:8px}
 </style>
 </head>
@@ -145,156 +146,108 @@ body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-
 <!-- HERO -->
 <div class="hero">
   <div class="hero-inner">
-    <div class="hero-eyebrow">tradewrick · Morning Framework</div>
+    <div class="hero-eyebrow"><span class="glyph">&#9646;</span> TRADEWRICK // MORNING FRAMEWORK</div>
     <div class="hero-title">RTH <span>Opening Type</span> Classifier</div>
-    <div class="hero-sub">Classify the ES opening narrative in real time. Three tools: pre-market checklist, live decision-tree classifier, and quick reference for all 5 open types.</div>
+    <div class="hero-sub">Classify the ES opening narrative in real time. Two tools: a live decision-tree classifier that walks you to the open type in a couple of clicks, and a quick reference for all 5 open types.</div>
+    <div class="hero-links">
+      <a class="hlink" href="https://tradewrick.substack.com/p/5-rth-opening-types-classifying-the" target="_blank" rel="noopener">Read the 5 open types deep dive</a>
+    </div>
   </div>
 </div>
 
 <!-- MAIN -->
 <div class="main">
   <div class="tabs">
-    <button class="tab-btn active" onclick="switchTab('checklist', this)">☑ Pre-Market</button>
-    <button class="tab-btn" onclick="switchTab('classifier', this)">⚡ Classifier</button>
-    <button class="tab-btn" onclick="switchTab('reference', this)">📋 Reference</button>
+    <button class="tab-btn active" onclick="switchTab('classifier', this)">Classifier</button>
+    <button class="tab-btn" onclick="switchTab('reference', this)">Reference</button>
   </div>
 
-  <!-- TAB 1: CHECKLIST -->
-  <div class="tab-panel active" id="tab-checklist">
-    <div class="progress-wrap"><div class="progress-fill" id="progress-fill"></div></div>
-
-    <div class="sec-label">Step 1 — Context</div>
-
-    <div class="checklist-item" onclick="toggleCheck(this)">
-      <div class="check-box"><svg width="9" height="7" viewBox="0 0 9 7"><path d="M1 3.5l2.5 2.5 4.5-5" stroke="#07090d" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div><div class="check-text">Mark Prior Day High (PDH) and Prior Day Low (PDL)</div><div class="check-sub">These define the prior range — critical for OAIR vs. Gap classification</div></div>
+  <!-- TAB 1: CLASSIFIER -->
+  <div class="tab-panel active" id="tab-classifier">
+    <div class="quick-label">Already know the open? Jump straight to its playbook</div>
+    <div class="quick-row">
+      <button class="qp-btn" onclick="quickPick('od')">OD</button>
+      <button class="qp-btn" onclick="quickPick('otd')">OTD</button>
+      <button class="qp-btn" onclick="quickPick('oa')">OA</button>
+      <button class="qp-btn" onclick="quickPick('oair')">OAIR</button>
+      <button class="qp-btn" onclick="quickPick('gap_up')">Gap Up</button>
+      <button class="qp-btn" onclick="quickPick('gap_down')">Gap Down</button>
     </div>
-    <div class="checklist-item" onclick="toggleCheck(this)">
-      <div class="check-box"><svg width="9" height="7" viewBox="0 0 9 7"><path d="M1 3.5l2.5 2.5 4.5-5" stroke="#07090d" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div><div class="check-text">Mark Overnight High (ONH) and Overnight Low (ONL)</div><div class="check-sub">OTD probes sweep these — know them before the bell</div></div>
+    <div class="frame">
+      <span class="ck tl"></span><span class="ck tr"></span><span class="ck bl"></span><span class="ck br"></span>
+      <div class="classifier-card" id="classifier-card"></div>
     </div>
-    <div class="checklist-item" onclick="toggleCheck(this)">
-      <div class="check-box"><svg width="9" height="7" viewBox="0 0 9 7"><path d="M1 3.5l2.5 2.5 4.5-5" stroke="#07090d" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div><div class="check-text">Assess overnight range compression</div><div class="check-sub">Tight overnight = coiled. Wide = inventory already distributed</div></div>
-    </div>
-    <div class="checklist-item" onclick="toggleCheck(this)">
-      <div class="check-box"><svg width="9" height="7" viewBox="0 0 9 7"><path d="M1 3.5l2.5 2.5 4.5-5" stroke="#07090d" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div><div class="check-text">Note any economic news / events pre-9:30</div><div class="check-sub">High-impact news = expect OTD or OD. No news = OAIR or OA more likely</div></div>
-    </div>
-
-    <div class="sec-label">Step 2 — At the Open (9:29–9:31)</div>
-
-    <div class="checklist-item" onclick="toggleCheck(this)">
-      <div class="check-box"><svg width="9" height="7" viewBox="0 0 9 7"><path d="M1 3.5l2.5 2.5 4.5-5" stroke="#07090d" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div><div class="check-text">Where did ES open relative to PDH / PDL?</div><div class="check-sub">Inside = OAIR or OA · Outside = GAP day · Tag = OTD candidate</div></div>
-    </div>
-    <div class="checklist-item" onclick="toggleCheck(this)">
-      <div class="check-box"><svg width="9" height="7" viewBox="0 0 9 7"><path d="M1 3.5l2.5 2.5 4.5-5" stroke="#07090d" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div><div class="check-text">Mark the RTH open price on your chart</div><div class="check-sub">Reference for OA/OTD — price returning here is key data</div></div>
-    </div>
-
-    <div class="sec-label">Step 3 — First 5-Minute Bar</div>
-
-    <div class="checklist-item" onclick="toggleCheck(this)">
-      <div class="check-box"><svg width="9" height="7" viewBox="0 0 9 7"><path d="M1 3.5l2.5 2.5 4.5-5" stroke="#07090d" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div><div class="check-text">Did price return to the open price inside the first bar?</div><div class="check-sub">Yes = OA or OAIR developing · No = OD or OTD probe underway</div></div>
-    </div>
-    <div class="checklist-item" onclick="toggleCheck(this)">
-      <div class="check-box"><svg width="9" height="7" viewBox="0 0 9 7"><path d="M1 3.5l2.5 2.5 4.5-5" stroke="#07090d" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div><div class="check-text">Was volume on the first bar above or below average?</div><div class="check-sub">Above = conviction. Below = wait for more information</div></div>
-    </div>
-    <div class="checklist-item" onclick="toggleCheck(this)">
-      <div class="check-box"><svg width="9" height="7" viewBox="0 0 9 7"><path d="M1 3.5l2.5 2.5 4.5-5" stroke="#07090d" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div><div class="check-text">Did price probe and reject a key level (ONH/ONL/PDH/PDL)?</div><div class="check-sub">Long wick + volume spike at structural level = OTD forming</div></div>
-    </div>
-
-    <div class="sec-label">Step 4 — First 15–30 Minutes</div>
-
-    <div class="checklist-item" onclick="toggleCheck(this)">
-      <div class="check-box"><svg width="9" height="7" viewBox="0 0 9 7"><path d="M1 3.5l2.5 2.5 4.5-5" stroke="#07090d" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div><div class="check-text">Assign a primary open type classification</div><div class="check-sub">OD · OTD · OA · OAIR · GAP — use the Classifier tab if unsure</div></div>
-    </div>
-    <div class="checklist-item" onclick="toggleCheck(this)">
-      <div class="check-box"><svg width="9" height="7" viewBox="0 0 9 7"><path d="M1 3.5l2.5 2.5 4.5-5" stroke="#07090d" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div><div class="check-text">Set session expectation: trending, range, or balanced?</div><div class="check-sub">OD/OTD = trend · OA/OAIR = balanced · GAP = fill or extend</div></div>
-    </div>
-    <div class="checklist-item" onclick="toggleCheck(this)">
-      <div class="check-box"><svg width="9" height="7" viewBox="0 0 9 7"><path d="M1 3.5l2.5 2.5 4.5-5" stroke="#07090d" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div><div class="check-text">Adjust target size to match session type</div><div class="check-sub">Trending = full extensions. Balanced = 30–40% smaller targets.</div></div>
-    </div>
-
-    <button class="reset-btn" onclick="resetChecklist()">↺ reset checklist</button>
   </div>
 
-  <!-- TAB 2: CLASSIFIER -->
-  <div class="tab-panel" id="tab-classifier">
-    <div class="classifier-card" id="classifier-card"></div>
-  </div>
-
-  <!-- TAB 3: REFERENCE -->
+  <!-- TAB 2: REFERENCE -->
   <div class="tab-panel" id="tab-reference">
     <div class="ref-grid">
 
-      <div class="ref-card" style="border-color:rgba(245,166,35,0.25)">
-        <div class="ref-badge" style="color:var(--accent)">OD — Open Drive</div>
+      <div class="ref-card" style="border-color:rgba(251,191,36,0.3)">
+        <div class="ref-badge" style="color:var(--warn)">OD · Open Drive</div>
         <div class="ref-title">Strong conviction. Trade with it.</div>
         <div class="ref-tagline">Market decided before the bell</div>
         <ul class="ref-signals">
           <li>First bar closes near extreme</li>
           <li>No return to open in 15 min</li>
           <li>Volume one-sided, above avg</li>
-          <li>IB: Wide + directional</li>
+          <li>IB: wide and directional</li>
         </ul>
       </div>
 
-      <div class="ref-card" style="border-color:rgba(191,95,255,0.25)">
-        <div class="ref-badge" style="color:var(--accent4)">OTD — Open Test Drive</div>
-        <div class="ref-title">Probe → reject → drive opposite</div>
+      <div class="ref-card" style="border-color:rgba(168,85,247,0.3)">
+        <div class="ref-badge" style="color:var(--violet)">OTD · Open Test Drive</div>
+        <div class="ref-title">Probe, reject, drive opposite</div>
         <div class="ref-tagline">Stop run. Real move starts after sweep</div>
         <ul class="ref-signals">
           <li>Long wick into ONH/ONL/PDH/PDL</li>
           <li>Volume spike on rejection</li>
           <li>Clean drive through open price</li>
-          <li>IB: Moderate-wide, post-rejection</li>
+          <li>IB: moderate-wide, post-rejection</li>
         </ul>
       </div>
 
-      <div class="ref-card" style="border-color:rgba(0,200,255,0.25)">
-        <div class="ref-badge" style="color:var(--accent2)">OA — Open Auction</div>
+      <div class="ref-card" style="border-color:rgba(34,211,238,0.3)">
+        <div class="ref-badge" style="color:var(--cyan)">OA · Open Auction</div>
         <div class="ref-title">No conviction. Wait for IB.</div>
         <div class="ref-tagline">Both sides active. Price discovery.</div>
         <ul class="ref-signals">
           <li>Open crossed 2+ times in 30 min</li>
-          <li>No bar >8–10 pts from open</li>
+          <li>No bar more than 8-10 pts from open</li>
           <li>Balanced, below-avg volume</li>
-          <li>IB: Narrow. Wait for 10:00 ET</li>
+          <li>IB: narrow. Wait for 10:00 ET</li>
         </ul>
       </div>
 
-      <div class="ref-card" style="border-color:rgba(34,212,138,0.25)">
-        <div class="ref-badge" style="color:var(--bull)">OAIR — Open Auction in Range</div>
+      <div class="ref-card" style="border-color:rgba(52,211,153,0.3)">
+        <div class="ref-badge" style="color:var(--good)">OAIR · Open Auction in Range</div>
         <div class="ref-title">Inside prior range. Balance day.</div>
         <div class="ref-tagline">No new information. Mean revert.</div>
         <ul class="ref-signals">
           <li>Open between PDH and PDL</li>
           <li>Tight band, light volume</li>
           <li>No move toward range extremes</li>
-          <li>IB: Narrow. Reduce targets 30–40%</li>
+          <li>IB: narrow. Reduce targets 30-40%</li>
         </ul>
       </div>
 
-      <div class="ref-card" style="border-color:rgba(239,68,68,0.25);grid-column:1/-1">
-        <div class="ref-badge" style="color:var(--bear)">GAP UP / GAP DOWN</div>
+      <div class="ref-card" style="border-color:rgba(251,113,133,0.3);grid-column:1/-1">
+        <div class="ref-badge" style="color:var(--bad)">GAP UP / GAP DOWN</div>
         <div class="ref-title">Outside prior range. Fill vs. extend.</div>
         <div class="ref-tagline">PDH or PDL is the fulcrum. Watch it.</div>
         <ul class="ref-signals">
           <li>Open outside PDH (gap up) or PDL (gap down)</li>
           <li>First test of PDH/PDL is the decision point</li>
-          <li>Holds → extension. Fails → fill.</li>
-          <li>Compressed overnight + gap down = lean extension</li>
+          <li>Holds = extension. Fails = fill.</li>
+          <li>Compressed overnight + gap down leans extension</li>
         </ul>
       </div>
 
+    </div>
+
+    <div class="ref-deeplink">
+      <span class="t">Want the full logic, charts, and examples behind all 5 open types?</span>
+      <a href="https://tradewrick.substack.com/p/5-rth-opening-types-classifying-the" target="_blank" rel="noopener">Read the deep dive</a>
     </div>
   </div>
 </div>
@@ -307,21 +260,16 @@ body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-
       <span class="footer-brand-text">trade<span>wrick</span></span>
     </div>
     <div class="footer-links">
-      <a class="footer-link" href="https://substack.com/@tradewrick?utm_source=profile-page" target="_blank">Substack ↗</a>
-      <a class="footer-link" href="https://www.youtube.com/@TradewRick" target="_blank">YouTube ↗</a>
+      <a class="footer-link" href="https://tradewrick.substack.com/p/5-rth-opening-types-classifying-the" target="_blank">5 Open Types</a>
+      <a class="footer-link" href="https://substack.com/@tradewrick?utm_source=profile-page" target="_blank">Substack</a>
+      <a class="footer-link" href="https://www.youtube.com/@TradewRick" target="_blank">YouTube</a>
+      <a class="footer-link" href="https://tryedgelog.com/?utm_source=rth_classifier&utm_medium=free_tool&utm_campaign=morning_edge" target="_blank">EdgeLog</a>
     </div>
   </div>
   <div class="footer-copy">© tradewrick · ES & NQ Intraday · RTH Opening Framework</div>
 </footer>
 
 <script>
-// ── LOGO: embed actual PNG as base64 ──────────────────
-// Load the real logo from the uploaded file path
-(function(){
-  // We'll use a canvas approach or just keep the SVG placeholder
-  // The real logo is black circle with bull/bear — fits perfectly on dark bg
-})();
-
 // ── TABS ─────────────────────────────────────────────
 function switchTab(id, btn) {
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
@@ -330,58 +278,16 @@ function switchTab(id, btn) {
   btn.classList.add('active');
 }
 
-// ── CHECKLIST ────────────────────────────────────────
-const STORAGE_KEY = 'tradewrick_rth_checklist_v1';
-
-function loadChecklist() {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (!saved) return;
-    const indices = JSON.parse(saved);
-    const items = document.querySelectorAll('.checklist-item');
-    items.forEach((el, i) => { if (indices.includes(i)) el.classList.add('checked'); });
-    updateProgress();
-  } catch(e) {}
-}
-
-function saveChecklist() {
-  const items = document.querySelectorAll('.checklist-item');
-  const checked = [];
-  items.forEach((el, i) => { if (el.classList.contains('checked')) checked.push(i); });
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(checked)); } catch(e) {}
-}
-
-function toggleCheck(el) {
-  el.classList.toggle('checked');
-  updateProgress();
-  saveChecklist();
-}
-
-function updateProgress() {
-  const items = document.querySelectorAll('.checklist-item');
-  const checked = document.querySelectorAll('.checklist-item.checked');
-  const pct = items.length ? (checked.length / items.length) * 100 : 0;
-  document.getElementById('progress-fill').style.width = pct + '%';
-}
-
-function resetChecklist() {
-  document.querySelectorAll('.checklist-item').forEach(el => el.classList.remove('checked'));
-  updateProgress();
-  try { localStorage.removeItem(STORAGE_KEY); } catch(e) {}
-}
-
-loadChecklist();
-
 // ── CLASSIFIER ───────────────────────────────────────
 const TREE = {
   id: 'start',
   q: 'Where did ES open relative to the prior day range?',
   options: [
     {
-      label: 'Inside PDH–PDL (inside prior range)',
+      label: 'Inside PDH-PDL (inside prior range)',
       next: {
         id: 'inside',
-        q: 'In the first 5–10 minutes, what is price doing?',
+        q: 'In the first 5-10 minutes, what is price doing?',
         options: [
           { label: 'Probed ONH / ONL / PDH / PDL with a long wick + volume spike, then reversed sharply through the open', result: 'otd' },
           { label: 'Tight action near the open, light volume, no big move either way', result: 'oair' },
@@ -391,26 +297,26 @@ const TREE = {
       }
     },
     {
-      label: 'Outside PDH — gap up (open above yesterday\'s high)',
+      label: 'Outside PDH: gap up (open above yesterday\'s high)',
       next: {
         id: 'gap_up',
         q: 'On the first test of PDH as support, how does price react?',
         options: [
-          { label: 'Holds cleanly — bounce, higher low forming above PDH', result: 'gap_extend' },
-          { label: 'Fails — price slices back below PDH', result: 'gap_fill' },
-          { label: 'Not tested yet — still in first 5 min', result: 'wait' }
+          { label: 'Holds cleanly: bounce, higher low forming above PDH', result: 'gap_extend' },
+          { label: 'Fails: price slices back below PDH', result: 'gap_fill' },
+          { label: 'Not tested yet, still in first 5 min', result: 'wait' }
         ]
       }
     },
     {
-      label: 'Outside PDL — gap down (open below yesterday\'s low)',
+      label: 'Outside PDL: gap down (open below yesterday\'s low)',
       next: {
         id: 'gap_dn',
         q: 'On the first test of PDL as resistance, how does price react?',
         options: [
-          { label: 'Holds as resistance — rejection, lower high forming below PDL', result: 'gap_extend_dn' },
-          { label: 'Fails — price pushes back above PDL', result: 'gap_fill_dn' },
-          { label: 'Not tested yet — still in first 5 min', result: 'wait' }
+          { label: 'Holds as resistance: rejection, lower high forming below PDL', result: 'gap_extend_dn' },
+          { label: 'Fails: price pushes back above PDL', result: 'gap_fill_dn' },
+          { label: 'Not tested yet, still in first 5 min', result: 'wait' }
         ]
       }
     },
@@ -420,8 +326,8 @@ const TREE = {
         id: 'probe',
         q: 'Did price probe the level with a long wick and sharp rejection?',
         options: [
-          { label: 'Yes — long wick, volume spike, then clean move the other direction', result: 'otd' },
-          { label: 'No — holding near the level, no clear rejection yet', result: 'wait' },
+          { label: 'Yes: long wick, volume spike, then clean move the other direction', result: 'otd' },
+          { label: 'No: holding near the level, no clear rejection yet', result: 'wait' },
           { label: 'Price blew through and continued directionally', result: 'od' }
         ]
       }
@@ -430,39 +336,70 @@ const TREE = {
 };
 
 const RESULTS = {
-  oair:          { cls:'oair-r', tag:'OAIR', name:'Open Auction in Range',  tagline:'Inside prior range. Balance day. Low conviction.', rule:'Reduce targets 30–40%. Fade range extremes. Mean-reversion session — do not chase VWAP extensions. Exception: compressed overnight + OAIR → watch for late expansion after 11:00 ET, keep a small runner on any triggered setup.' },
+  oair:          { cls:'oair-r', tag:'OAIR', name:'Open Auction in Range',  tagline:'Inside prior range. Balance day. Low conviction.', rule:'Reduce targets 30-40%. Fade range extremes. Mean-reversion session, do not chase VWAP extensions. Exception: compressed overnight + OAIR means watch for late expansion after 11:00 ET, keep a small runner on any triggered setup.' },
   oa:            { cls:'oa-r',   tag:'OA',   name:'Open Auction',           tagline:'Neither side has conviction yet. Price discovery.',   rule:'No entries before 10:00 ET IB print. Both sides active and trapping early movers. Wait for IB to set, identify which side breaks, trade confirmed continuation only.' },
-  od:            { cls:'od-r',   tag:'OD',   name:'Open Drive',             tagline:'Market made its decision before the bell.',           rule:'Trade with the drive. Do not fade. Wait for a weak retest of the first bar\'s range for entry. IB breakout is continuation — not reversal.' },
-  otd:           { cls:'otd-r',  tag:'OTD',  name:'Open Test Drive',        tagline:'The stop run. Real move starts after the sweep.',     rule:'Short the close of the rejection candle (probe up) or long it (probe down). Stop above probe high. IB will set in the post-rejection direction — trade with it.' },
-  gap_extend:    { cls:'gap-r',  tag:'GAP UP → EXTEND', name:'Gap Up / Extension',    tagline:'Buyers accepted the new level. PDH is now support.', rule:'PDH held as support — gap extension confirmed. Size up longs on the confirmed bounce. Market is accepting higher prices.' },
-  gap_fill:      { cls:'gap-r',  tag:'GAP UP → FILL',   name:'Gap Up / Fill',         tagline:'Gap rejected. PDH failed. Fill in progress.',         rule:'PDH failed as support — gap fill underway. Shorts from PDH from below. Target the gap fill level. Scale out aggressively.' },
-  gap_extend_dn: { cls:'gap-r',  tag:'GAP DOWN → EXTEND', name:'Gap Down / Extension', tagline:'Sellers accepted the new level. PDL is now resistance.', rule:'PDL held as resistance — gap extension lower. Shorts from PDL from above. Compressed overnight + gap down amplifies conviction — lean hard extension.' },
-  gap_fill_dn:   { cls:'gap-r',  tag:'GAP DOWN → FILL',   name:'Gap Down / Fill',      tagline:'Gap rejected. PDL failed. Fill in progress.',           rule:'PDL failed as resistance — gap fill underway. Longs from PDL from above. Target prior value area. Scale before full PDH test.' },
-  wait:          { cls:'wait-r', tag:'WAIT', name:'Not Enough Data Yet',    tagline:'Hold off — the open is still resolving.',            rule:'First 5 minutes haven\'t given you a clean read. Stay flat. Watch the next 1–2 bars. Premature entries here are noise trades. Patience is a position.' }
+  od:            { cls:'od-r',   tag:'OD',   name:'Open Drive',             tagline:'Market made its decision before the bell.',           rule:'Trade with the drive. Do not fade. Wait for a weak retest of the first bar\'s range for entry. IB breakout is continuation, not reversal.' },
+  otd:           { cls:'otd-r',  tag:'OTD',  name:'Open Test Drive',        tagline:'The stop run. Real move starts after the sweep.',     rule:'Short the close of the rejection candle (probe up) or long it (probe down). Stop beyond the probe extreme. IB will set in the post-rejection direction, trade with it.' },
+  gap_extend:    { cls:'gap-r',  tag:'GAP UP / EXTEND', name:'Gap Up / Extension',    tagline:'Buyers accepted the new level. PDH is now support.', rule:'PDH held as support, gap extension confirmed. Size up longs on the confirmed bounce. Market is accepting higher prices.' },
+  gap_fill:      { cls:'gap-r',  tag:'GAP UP / FILL',   name:'Gap Up / Fill',         tagline:'Gap rejected. PDH failed. Fill in progress.',         rule:'PDH failed as support, gap fill underway. Shorts from PDH from below. Target the gap fill level. Scale out aggressively.' },
+  gap_extend_dn: { cls:'gap-r',  tag:'GAP DOWN / EXTEND', name:'Gap Down / Extension', tagline:'Sellers accepted the new level. PDL is now resistance.', rule:'PDL held as resistance, gap extension lower. Shorts from PDL from above. Compressed overnight + gap down amplifies conviction, lean hard extension.' },
+  gap_fill_dn:   { cls:'gap-r',  tag:'GAP DOWN / FILL',   name:'Gap Down / Fill',      tagline:'Gap rejected. PDL failed. Fill in progress.',           rule:'PDL failed as resistance, gap fill underway. Longs from PDL from above. Target prior value area. Scale before full PDH test.' },
+  wait:          { cls:'wait-r', tag:'WAIT', name:'Not Enough Data Yet',    tagline:'Hold off, the open is still resolving.',            rule:'First 5 minutes haven\'t given you a clean read. Stay flat. Watch the next 1-2 bars. Premature entries here are noise trades. Patience is a position.' }
 };
 
 let history = [];
 let currentNode = TREE;
 
+function addBackBtn(card) {
+  if (!history.length) return;
+  const back = document.createElement('button');
+  back.className = 'back-btn';
+  back.textContent = 'Back';
+  back.onclick = () => {
+    const last = history.pop();
+    currentNode = last && last.node ? last.node : TREE;
+    renderClassifier();
+  };
+  card.appendChild(back);
+}
+
+function addCrumbs(card) {
+  if (!history.length) return;
+  const bc = document.createElement('div');
+  bc.className = 'breadcrumb';
+  history.forEach(h => {
+    const c = document.createElement('div');
+    c.className = 'crumb';
+    c.textContent = h.chosen;
+    bc.appendChild(c);
+  });
+  card.appendChild(bc);
+}
+
+function quickPick(key) {
+  const direct = { od: 'od', otd: 'otd', oa: 'oa', oair: 'oair' };
+  if (direct[key]) {
+    history = [{ chosen: 'Quick pick: ' + RESULTS[direct[key]].name, node: TREE }];
+    showResult(direct[key]);
+    return;
+  }
+  // Gap picks land on the one question that matters: the PDH/PDL test.
+  const branch = key === 'gap_up' ? TREE.options[1] : TREE.options[2];
+  history = [{ chosen: 'Quick pick: ' + (key === 'gap_up' ? 'Gap up' : 'Gap down'), node: TREE }];
+  currentNode = branch.next;
+  renderClassifier();
+}
+
 function renderClassifier() {
   const card = document.getElementById('classifier-card');
   card.innerHTML = '';
 
-  if (history.length) {
-    const bc = document.createElement('div');
-    bc.className = 'breadcrumb';
-    history.forEach(h => {
-      const c = document.createElement('div');
-      c.className = 'crumb';
-      c.textContent = h.chosen;
-      bc.appendChild(c);
-    });
-    card.appendChild(bc);
-  }
+  addBackBtn(card);
+  addCrumbs(card);
 
   const ql = document.createElement('div');
-  ql.className = 'q-label';
-  ql.textContent = `Question ${history.length + 1} of ${history.length + 1 <= 2 ? '2' : '2'}`;
+  ql.className = 'stencil';
+  ql.innerHTML = '<span class="glyph">&#9646;</span> QUESTION ' + (history.length + 1);
   card.appendChild(ql);
 
   const qt = document.createElement('div');
@@ -477,7 +414,7 @@ function renderClassifier() {
     btn.className = 'option-btn';
     btn.innerHTML = `<div class="option-dot"></div>${opt.label}`;
     btn.onclick = () => {
-      history.push({ chosen: opt.label });
+      history.push({ chosen: opt.label, node: currentNode });
       if (opt.result) showResult(opt.result);
       else { currentNode = opt.next; renderClassifier(); }
     };
@@ -491,22 +428,13 @@ function showResult(key) {
   const card = document.getElementById('classifier-card');
   card.innerHTML = '';
 
-  if (history.length) {
-    const bc = document.createElement('div');
-    bc.className = 'breadcrumb';
-    history.forEach(h => {
-      const c = document.createElement('div');
-      c.className = 'crumb';
-      c.textContent = h.chosen;
-      bc.appendChild(c);
-    });
-    card.appendChild(bc);
-  }
+  addBackBtn(card);
+  addCrumbs(card);
 
   const rc = document.createElement('div');
   rc.className = `result-card ${r.cls}`;
   rc.innerHTML = `
-    <div class="result-tag">⚡ ${r.tag}</div>
+    <div class="result-tag">${r.tag}</div>
     <div class="result-name">${r.name}</div>
     <div class="result-tagline">${r.tagline}</div>
     <div class="result-rule"><strong>The Rule</strong>${r.rule}</div>
@@ -514,7 +442,7 @@ function showResult(key) {
 
   const restart = document.createElement('button');
   restart.className = 'restart-btn';
-  restart.textContent = '↺ classify a new open';
+  restart.textContent = 'Classify a new open';
   restart.onclick = () => { history = []; currentNode = TREE; renderClassifier(); };
   rc.appendChild(restart);
   card.appendChild(rc);
